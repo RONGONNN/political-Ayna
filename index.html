@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Political Ayana - Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  
+  <!-- LOGIN SECTION -->
+  <div id="loginSection" class="container mt-5">
+    <h2 class="text-center mb-4">Login</h2>
+    <div class="card p-4 shadow-sm">
+      <div class="mb-3">
+        <label class="form-label">Username</label>
+        <input type="text" id="username" class="form-control" placeholder="Enter username">
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        <input type="password" id="password" class="form-control" placeholder="Enter password">
+      </div>
+      <div id="loginError" class="text-danger mb-3" style="display:none;">User Blocked! Try again.</div>
+      <button id="loginBtn" class="btn btn-primary w-100">Login</button>
+    </div>
+  </div>
+
+  <!-- DASHBOARD SECTION -->
+  <div id="dashboardSection" class="container mt-5" style="display:none;">
+    <h1 class="text-center mb-4">Political Ayana - Daily Party Activities</h1>
+    
+    <canvas id="activityChart"></canvas>
+
+    <div class="text-center mt-4">
+      <a href="parties/awami.html" class="btn btn-primary">আওয়ামী লীগ</a>
+      <a href="parties/bnp.html" class="btn btn-danger">বিএনপি</a>
+      <a href="parties/jamaat.html" class="btn btn-success">জামায়াতে ইসলামী</a>
+      <a href="parties/gop.html" class="btn btn-dark">GOP</a>
+      <a href="parties/ncp.html" class="btn btn-info">NCP</a>
+      <a href="submit.html" class="btn btn-warning">Submit New Report</a>
+    </div>
+
+    <div class="form-section mt-5">
+      <h4>Update Activity Data</h4>
+      <form id="updateForm" class="row g-3">
+        <div class="col-md-3">
+          <label class="form-label">Party</label>
+          <select class="form-select" id="partySelect">
+            <option value="0">আওয়ামী লীগ</option>
+            <option value="1">বিএনপি</option>
+            <option value="2">জামায়াত</option>
+            <option value="3">GOP</option>
+            <option value="4">NCP</option>
+          </select>
+        </div>
+        <div class="col-md-2">
+          <label class="form-label">ভালো কাজ</label>
+          <input type="number" class="form-control" id="goodInput" min="0"/>
+        </div>
+        <div class="col-md-2">
+          <label class="form-label">সহিংসতা</label>
+          <input type="number" class="form-control" id="violenceInput" min="0"/>
+        </div>
+        <div class="col-md-2">
+          <label class="form-label">মৃত্যু</label>
+          <input type="number" class="form-control" id="deathInput" min="0"/>
+        </div>
+        <div class="col-md-3 align-self-end">
+          <button type="submit" class="btn btn-success w-100">Update</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
